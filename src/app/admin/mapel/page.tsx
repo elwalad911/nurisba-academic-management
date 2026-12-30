@@ -1,6 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { tambahMapel, hapusMapel } from '@/actions/akademik'
 
+export const instant = false 
+
 export default async function MapelPage() {
   const supabase = await createClient()
   const { data: mapelList } = await supabase
