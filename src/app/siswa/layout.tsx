@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { logout } from '@/actions/auth'
 
+export const instant = false
+
 async function SiswaShell({ children }: { children: React.ReactNode }) {
   const supabase = await createClient()
   const {

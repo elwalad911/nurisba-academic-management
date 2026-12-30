@@ -2,6 +2,8 @@ import { Suspense } from 'react'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 
+export const instant = false
+
 async function RedirectKeDashboard() {
   const supabase = await createClient()
 
