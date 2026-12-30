@@ -1,9 +1,8 @@
+import { Suspense } from 'react'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 
-export const instant = false
-
-export default async function Home() {
+async function RedirectKeDashboard() {
   const supabase = await createClient()
 
   const {
@@ -19,4 +18,20 @@ export default async function Home() {
     .single()
 
   redirect(profile?.role === 'admin' ? '/admin' : '/siswa')
+
+  return null
+}
+
+export default function Home() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center text-sm text-slate-500">
+          Memuat...
+        </div>
+      }
+    >
+      <RedirectKeDashboard />
+    </Suspense>
+  )
 }

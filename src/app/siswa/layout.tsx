@@ -1,14 +1,9 @@
+import { Suspense } from 'react'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { logout } from '@/actions/auth'
 
-export const instant = false
-
-export default async function SiswaLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+async function SiswaShell({ children }: { children: React.ReactNode }) {
   const supabase = await createClient()
   const {
     data: { user },
@@ -39,5 +34,13 @@ export default async function SiswaLayout({
       </header>
       <main className="p-4 max-w-5xl mx-auto">{children}</main>
     </div>
+  )
+}
+
+export default function SiswaLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<div className="p-6 text-sm text-slate-500">Memuat...</div>}>
+      <SiswaShell>{children}</SiswaShell>
+    </Suspense>
   )
 }
