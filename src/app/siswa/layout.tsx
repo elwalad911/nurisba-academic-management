@@ -2,6 +2,8 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { logout } from '@/actions/auth'
 
+export const instant = false
+
 export default async function SiswaLayout({
   children,
 }: {
